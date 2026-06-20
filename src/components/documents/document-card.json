@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_documents_document_cards",
+  "info": {
+    "displayName": "document-card",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "category": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "date": {
+      "type": "date"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    }
+  },
+  "config": {}
+}

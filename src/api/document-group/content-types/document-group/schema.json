@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "document_groups",
+  "info": {
+    "singularName": "document-group",
+    "pluralName": "document-groups",
+    "displayName": "DocumentGroup"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "order": {
+      "type": "integer"
+    },
+    "cards": {
+      "type": "component",
+      "component": "documents.document-card",
+      "repeatable": true,
+      "required": true
+    }
+  }
+}
