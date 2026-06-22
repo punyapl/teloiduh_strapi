@@ -24,28 +24,16 @@
       "type": "string",
       "required": true
     },
-    "description": {
-      "type": "text",
+    "ShortDescription": {
+      "type": "string",
       "required": true
     },
     "salary": {
       "type": "string",
       "required": true
     },
-    "conditions": {
-      "type": "json",
-      "required": true
-    },
-    "responsibilities": {
-      "type": "json",
-      "required": true
-    },
-    "requirements": {
-      "type": "json",
-      "required": true
-    },
-    "proposals": {
-      "type": "json",
+    "content": {
+      "type": "blocks",
       "required": true
     }
   }

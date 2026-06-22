@@ -519,12 +519,12 @@ export interface ApiPromotionPromotion extends Struct.CollectionTypeSchema {
   };
   attributes: {
     conditions: Schema.Attribute.JSON;
+    content: Schema.Attribute.Blocks & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     dateEnd: Schema.Attribute.Date & Schema.Attribute.Required;
     dateStart: Schema.Attribute.Date & Schema.Attribute.Required;
-    description: Schema.Attribute.Text & Schema.Attribute.Required;
     discount: Schema.Attribute.Integer;
     image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -555,22 +555,19 @@ export interface ApiVacancyVacancy extends Struct.CollectionTypeSchema {
   };
   attributes: {
     category: Schema.Attribute.String & Schema.Attribute.Required;
-    conditions: Schema.Attribute.JSON & Schema.Attribute.Required;
+    content: Schema.Attribute.Blocks & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    description: Schema.Attribute.Text & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::vacancy.vacancy'
     > &
       Schema.Attribute.Private;
-    proposals: Schema.Attribute.JSON & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    requirements: Schema.Attribute.JSON & Schema.Attribute.Required;
-    responsibilities: Schema.Attribute.JSON & Schema.Attribute.Required;
     salary: Schema.Attribute.String & Schema.Attribute.Required;
+    ShortDescription: Schema.Attribute.String & Schema.Attribute.Required;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;

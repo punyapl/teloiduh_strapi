@@ -31,10 +31,6 @@
       "type": "string",
       "required": true
     },
-    "description": {
-      "type": "text",
-      "required": true
-    },
     "dateStart": {
       "type": "date",
       "required": true
@@ -50,6 +46,10 @@
     "conditions": {
       "type": "json",
       "required": false
+    },
+    "content": {
+      "type": "blocks",
+      "required": true
     }
   }
 }
