@@ -41,15 +41,20 @@
     },
     "discount": {
       "type": "integer",
-      "required": false
+      "required": true
     },
     "conditions": {
       "type": "json",
-      "required": false
+      "required": true
     },
     "content": {
       "type": "blocks",
       "required": true
+    },
+    "ShowInCarousel": {
+      "type": "boolean",
+      "required": true,
+      "default": false
     }
   }
 }

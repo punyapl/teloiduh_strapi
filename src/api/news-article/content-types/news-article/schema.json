@@ -43,6 +43,11 @@
     "content": {
       "type": "blocks",
       "required": true
+    },
+    "ShowInCarousel": {
+      "type": "boolean",
+      "required": true,
+      "default": false
     }
   }
 }

@@ -7,10 +7,10 @@ export interface DocumentsDocumentCard extends Struct.ComponentSchema {
     icon: 'file';
   };
   attributes: {
-    category: Schema.Attribute.String;
-    date: Schema.Attribute.Date;
-    file: Schema.Attribute.Media<'files'>;
-    title: Schema.Attribute.String;
+    category: Schema.Attribute.String & Schema.Attribute.Required;
+    date: Schema.Attribute.Date & Schema.Attribute.Required;
+    file: Schema.Attribute.Media<'files'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
