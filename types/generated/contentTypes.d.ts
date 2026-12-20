@@ -560,9 +560,26 @@ export interface ApiSpecialistSpecialist extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    accreditations: Schema.Attribute.Component<
+      'specialist.accreditation',
+      true
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    documents: Schema.Attribute.Media<'images' | 'files', true>;
+    education: Schema.Attribute.RichText &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        minLength: 1;
+      }>;
     fullName: Schema.Attribute.String & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -570,8 +587,19 @@ export interface ApiSpecialistSpecialist extends Struct.CollectionTypeSchema {
       'api::specialist.specialist'
     > &
       Schema.Attribute.Private;
+    misId: Schema.Attribute.String & Schema.Attribute.Unique;
     photo: Schema.Attribute.Media<'images'>;
+    position: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        minLength: 1;
+      }>;
     publishedAt: Schema.Attribute.DateTime;
+    receptionHours: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        minLength: 1;
+      }>;
     slug: Schema.Attribute.UID<'fullName'> & Schema.Attribute.Required;
     specialties: Schema.Attribute.Relation<
       'manyToMany',
@@ -580,6 +608,11 @@ export interface ApiSpecialistSpecialist extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    workSchedule: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        minLength: 1;
+      }>;
   };
 }
 

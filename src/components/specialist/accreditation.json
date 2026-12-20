@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_specialist_accreditations",
+  "info": {
+    "displayName": "Аккредитация или сертификат",
+    "icon": "certificate"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "accreditation",
+        "certificate"
+      ],
+      "required": true
+    },
+    "specialty": {
+      "type": "string",
+      "required": true,
+      "minLength": 1
+    },
+    "validUntil": {
+      "type": "date",
+      "required": true
+    }
+  },
+  "config": {}
+}
