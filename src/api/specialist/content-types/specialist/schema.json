@@ -49,6 +49,10 @@
       "required": true,
       "minLength": 1
     },
+    "about": {
+      "type": "richtext",
+      "required": false
+    },
     "accreditations": {
       "type": "component",
       "component": "specialist.accreditation",

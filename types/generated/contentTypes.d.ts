@@ -560,6 +560,7 @@ export interface ApiSpecialistSpecialist extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    about: Schema.Attribute.RichText;
     accreditations: Schema.Attribute.Component<
       'specialist.accreditation',
       true
