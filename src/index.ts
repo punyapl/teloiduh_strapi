@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { errors } from '@strapi/utils';
+import { revokePublicReadPermissions } from './utils/revokePublicReadPermissions';
 
 const SPECIALIST_UID = 'api::specialist.specialist';
 
@@ -107,7 +108,14 @@ export default {
    * This gives you an opportunity to set up your data model,
    * run jobs, or perform some special logic.
    */
-  bootstrap({ strapi }: { strapi: Core.Strapi }) {
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    const revokedPermissions = await revokePublicReadPermissions(strapi);
+    if (revokedPermissions > 0) {
+      strapi.log.info(
+        `Отозвано публичных прав чтения Strapi: ${revokedPermissions}`,
+      );
+    }
+
     strapi.documents.use(async (ctx, next) => {
       const context = ctx as unknown as {
         uid: string;

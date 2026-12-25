@@ -11,18 +11,20 @@
     "develop": "strapi develop",
     "start": "strapi start",
     "strapi": "strapi",
+    "audit:prod": "node scripts/audit-production.mjs",
+    "smoke": "node scripts/smoke-strapi.mjs",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.48.0",
-    "@strapi/plugin-users-permissions": "5.48.0",
-    "@strapi/strapi": "5.48.0",
+    "@strapi/plugin-cloud": "5.68.0",
+    "@strapi/plugin-users-permissions": "5.68.0",
+    "@strapi/strapi": "5.68.0",
     "better-sqlite3": "12.8.0",
     "pg": "^8.23.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0",
+    "react-router-dom": "7.18.8",
     "styled-components": "^6.0.0"
   },
   "devDependencies": {
@@ -32,8 +34,19 @@
     "typescript": "^5"
   },
   "engines": {
-    "node": ">=20.0.0 <=24.x.x",
+    "node": ">=22.0.0 <=26.x.x",
     "npm": ">=6.0.0"
+  },
+  "overrides": {
+    "@hono/node-server": "1.19.20",
+    "axios": "1.23.0",
+    "domutils": "4.1.2",
+    "koa-body": {
+      "zod": "4.6.7"
+    },
+    "koa": "3.3.1",
+    "react-router": "7.18.8",
+    "react-router-dom": "7.18.8"
   },
   "strapi": {
     "uuid": "11fb6b22-3fd3-4a6d-9f43-762c048673c1",
