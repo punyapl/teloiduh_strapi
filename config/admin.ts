@@ -10,6 +10,8 @@ const getPreviewPathname = (uid: string, { locale, document }: any): string | nu
       return slug ? `/promo/${slug}` : '/promo';
     case 'api::vacancy.vacancy':
       return slug ? `/vacancy/${slug}` : '/vacancy';
+    case 'api::specialist.specialist':
+      return document.misId ? `/specialists/${document.misId}` : null;
     default:
       return null;
   }
